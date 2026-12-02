@@ -43,13 +43,16 @@
 
     .phone-viewport.native-fullscreen {
       position: fixed;
-      inset: 0;
-      width: 100vw !important;
-      height: 100dvh !important;
-      max-width: 100vw !important;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(375px, 100vw) !important;
+      height: min(812px, 100dvh) !important;
+      max-width: 375px !important;
+      max-height: 812px !important;
       border-radius: 0 !important;
       border: none !important;
-      box-shadow: none !important;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65) !important;
       z-index: 9999;
     }
 
@@ -186,6 +189,7 @@
           </button>
         </div>
 
+        <div id="native-backdrop" class="hidden fixed inset-0 z-[9998]" style="background:#0B0F19;"></div>
         <div id="phone-viewport" class="phone-viewport ibk-poppins">
           <!-- Floating Exit Button (Visible ONLY in Native Fullscreen Mode) -->
           <button id="exit-native-btn" onclick="exitNativeMode()"
@@ -280,6 +284,10 @@
                   <div class="py-2 flex items-center justify-between">
                     <span style="color:#8E939D;">Email:</span>
                     <span id="mvdv-email" class="font-medium" style="color:#181A1F;">andrea2guti@gmail.com</span>
+                  </div>
+                  <div class="py-2 flex items-center justify-between">
+                    <span style="color:#8E939D;">Teléfono:</span>
+                    <span class="font-medium" style="color:#181A1F;">987 654 321</span>
                   </div>
                 </div>
                 <div class="text-center pt-1.5 pb-3">
@@ -1461,9 +1469,11 @@
 
     function enterNativeMode() {
       const vp = document.getElementById('phone-viewport');
+      const backdrop = document.getElementById('native-backdrop');
       const exitBtn = document.getElementById('exit-native-btn');
       const statusBar = document.getElementById('status-bar');
       if (!vp) return;
+      if (backdrop) backdrop.classList.remove('hidden');
       vp.classList.add('native-fullscreen');
       exitBtn.classList.remove('hidden');
       // Hide simulated iOS status bar on real mobile touch devices so it doesn't double-stack
@@ -1478,9 +1488,11 @@
 
     function exitNativeMode() {
       const vp = document.getElementById('phone-viewport');
+      const backdrop = document.getElementById('native-backdrop');
       const exitBtn = document.getElementById('exit-native-btn');
       const statusBar = document.getElementById('status-bar');
       if (!vp) return;
+      if (backdrop) backdrop.classList.add('hidden');
       vp.classList.remove('native-fullscreen');
       exitBtn.classList.add('hidden');
       if (statusBar) statusBar.classList.remove('hidden');
