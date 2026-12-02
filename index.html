@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="format-detection" content="telephone=no, date=no, address=no, email=no" />
   <title>Propuesta 1 — Flujo Completo Tarjeta de Crédito (Tap Tap)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
@@ -26,6 +27,13 @@
     .ibk-poppins,
     .ibk-poppins * {
       font-family: 'Poppins', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    }
+
+    .ibk-poppins a[href^="tel"],
+    .ibk-poppins a[href^="mailto"] {
+      color: inherit !important;
+      text-decoration: none !important;
+      pointer-events: none;
     }
 
     .phone-viewport {
