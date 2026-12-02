@@ -432,8 +432,9 @@
                       </button>
                     </div>
 
-                    <div class="mt-[12px]">
-                      <ul id="conditions-list" class="space-y-1 text-[11.5px] font-normal leading-[1.38]" style="color:#4B5563;"></ul>
+                    <div class="mt-[12px] relative">
+                      <ul id="conditions-list" class="space-y-2.5 text-[12px] font-normal leading-[1.35]" style="color:#181A1F;"></ul>
+                      <div id="cond-tooltip" class="hidden mt-2 rounded-xl px-3 py-2 text-[11px] leading-snug shadow-md" style="background:#181A1F; color:#FFFFFF;"></div>
                       <div id="benefits-panel" class="hidden">
                         <div
                           id="benefits-strip"
@@ -1000,6 +1001,77 @@
       syncCardDetails();
     }
 
+    function condIconSVG(type) {
+      if (type === 'pct') {
+        return `
+          <svg viewBox="0 0 18 18" class="w-[17px] h-[17px] shrink-0" fill="none" stroke="#059B42" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="5.5" cy="5.5" r="1.8"/>
+            <circle cx="12.5" cy="12.5" r="1.8"/>
+            <path d="M13 5L5 13"/>
+          </svg>
+        `;
+      }
+      if (type === 's0') {
+        return `
+          <svg viewBox="0 0 20 18" class="w-[17px] h-[17px] shrink-0" fill="none">
+            <text x="0" y="10" fill="#059B42" font-size="8.5" font-weight="700" font-family="Poppins, sans-serif">S</text>
+            <path d="M9.5 3.5L5.5 14" stroke="#059B42" stroke-width="1.7" stroke-linecap="round"/>
+            <ellipse cx="14" cy="10.2" rx="3.1" ry="4.2" stroke="#059B42" stroke-width="1.7"/>
+          </svg>
+        `;
+      }
+      if (type === 'shield') {
+        return `
+          <svg viewBox="0 0 18 18" class="w-[17px] h-[17px] shrink-0" fill="none" stroke="#059B42" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 2.2l5.5 2.1v4.2c0 3.5-2.3 6.2-5.5 7.3-3.2-1.1-5.5-3.8-5.5-7.3V4.3L9 2.2z"/>
+            <path d="M6.6 9.1l1.6 1.6 3.2-3.2"/>
+          </svg>
+        `;
+      }
+      return `
+        <svg viewBox="0 0 18 18" class="w-[17px] h-[17px] shrink-0" fill="none" stroke="#059B42" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2.5" y="3.8" width="13" height="11.5" rx="2"/>
+          <path d="M6 2.3v2.5M12 2.3v2.5M2.5 7.3h13"/>
+        </svg>
+      `;
+    }
+
+    function infoCircleIcon(tipKey) {
+      return `
+        <button type="button" onclick="toggleCondTip('${tipKey}')" class="inline-flex items-center justify-center ml-1.5 shrink-0 hover:opacity-70" aria-label="Más información">
+          <svg viewBox="0 0 16 16" class="w-[15px] h-[15px]" fill="none" stroke="#181A1F" stroke-width="1.45">
+            <circle cx="8" cy="8" r="6.5"/>
+            <path d="M8 7.2v3.6" stroke-linecap="round"/>
+            <circle cx="8" cy="4.9" r="0.7" fill="#181A1F" stroke="none"/>
+          </svg>
+        </button>
+      `;
+    }
+
+    let activeTipKey = null;
+    function toggleCondTip(key) {
+      const box = document.getElementById('cond-tooltip');
+      if (!box) return;
+      if (activeTipKey === key && !box.classList.contains('hidden')) {
+        box.classList.add('hidden');
+        activeTipKey = null;
+        if (currentStep === 'offer') fitOfferSheetHeight();
+        return;
+      }
+      const c = cards[activeIndex];
+      const tips = {
+        tea: `Tasa Efectiva Anual de ${c.tea} aplicada a compras en cuotas o financiamiento.`,
+        membresia: c.id === 'visa_access'
+          ? 'Tu Visa Access no tiene cobro de membresía anual, sin consumo mínimo.'
+          : `${c.membership}`,
+        desgravamen: c.desgravamen
+      };
+      activeTipKey = key;
+      box.textContent = tips[key] || '';
+      box.classList.remove('hidden');
+      if (currentStep === 'offer') fitOfferSheetHeight();
+    }
+
     function syncCardDetails() {
       const c = cards[activeIndex];
       document.getElementById('card-title').textContent = c.name;
@@ -1008,13 +1080,50 @@
       document.getElementById('offer-cta').textContent = `Quiero mi ${c.name}`;
       document.getElementById('display-email').textContent = userEmail;
 
+      const tipBox = document.getElementById('cond-tooltip');
+      if (tipBox) tipBox.classList.add('hidden');
+      activeTipKey = null;
+
+      const membShortHTML = c.id === 'visa_access'
+        ? `Membresía <strong class="font-semibold">S/ 0 siempre</strong>`
+        : c.id === 'amex_platinum'
+          ? `Membresía (S/ 350) <strong class="font-semibold">gratis consumiendo S/1</strong>`
+          : `Membresía (S/ 420) <strong class="font-semibold">gratis consumiendo S/1</strong>`;
+
+      document.getElementById('conditions-list').innerHTML = `
+        <li class="flex items-center gap-2.5">
+          ${condIconSVG('pct')}
+          <div class="flex items-center">
+            <span>TEA <strong class="font-semibold">${c.tea}</strong></span>
+            ${infoCircleIcon('tea')}
+          </div>
+        </li>
+        <li class="flex items-center gap-2.5">
+          ${condIconSVG('s0')}
+          <div class="flex items-center">
+            <span>${membShortHTML}</span>
+            ${infoCircleIcon('membresia')}
+          </div>
+        </li>
+        <li class="flex items-center gap-2.5">
+          ${condIconSVG('shield')}
+          <div class="flex items-center">
+            <span>Seguro de desgravamen.</span>
+            ${infoCircleIcon('desgravamen')}
+          </div>
+        </li>
+        <li class="flex items-center gap-2.5">
+          ${condIconSVG('cal')}
+          <span>El día de pago serán los <strong class="font-semibold">5 de cada mes.</strong></span>
+        </li>
+      `;
+
       const condHTML = `
         <li>• TEA ${c.tea}</li>
         <li>• ${c.membership}</li>
         <li>• ${c.desgravamen}</li>
         <li>• El día de pago serán los días 5 de cada mes</li>
       `;
-      document.getElementById('conditions-list').innerHTML = condHTML;
       document.getElementById('p2-modal-conditions-list').innerHTML = condHTML;
 
       document.getElementById('p2-modal-benefits-list').innerHTML = c.modalBenefits.map(mb => `
