@@ -49,6 +49,13 @@
       user-select: none;
     }
 
+    @media (max-width: 767px) {
+      .phone-viewport:not(.native-fullscreen) {
+        height: min(812px, calc(100dvh - 130px));
+        min-height: 520px;
+      }
+    }
+
     .phone-viewport.native-fullscreen {
       position: fixed;
       top: 50%;
@@ -155,23 +162,11 @@
           Flujo Completo End-to-End (Poppins · 375 × 812 px)
         </span>
         <h1 class="text-lg font-semibold text-[var(--foreground)]">
-          Elección de Tarjeta → Solicitud → OTP → Constancia
+          Prototipo Tap Tap TC en Me voy de Viaje
         </h1>
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <!-- Proposal Switcher (V1 vs V2) -->
-        <div class="inline-flex rounded-xl border border-[var(--border)] bg-[var(--card)] p-1 text-xs">
-          <button id="btn-p1" onclick="setProposal('p1')"
-                  class="px-3 py-1.5 rounded-lg font-semibold transition-colors bg-[var(--primary)] text-[var(--primary-foreground)]">
-            Propuesta 1 · Tabs
-          </button>
-          <button id="btn-p2" onclick="setProposal('p2')"
-                  class="px-3 py-1.5 rounded-lg font-semibold transition-colors text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
-            Propuesta 2 · Badge + Modal
-          </button>
-        </div>
-
         <span id="status-pill" class="px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-medium text-[var(--muted-foreground)]">
           ⏳ Seleccionando tarjeta...
         </span>
@@ -246,7 +241,7 @@
           <!-- ========================================================= -->
           <div id="view-entrypoint" class="absolute inset-0 z-0 flex flex-col" style="background:#05BE50;">
             <!-- Green Hero with Tilted Square & Airplane -->
-            <div class="pt-11 pb-5 flex items-center justify-center relative">
+            <div class="pt-11 pb-5 flex items-center justify-center relative shrink-0">
               <div class="w-[76px] h-[76px] rounded-2xl rotate-[-6deg] flex items-center justify-center relative"
                    style="background:rgba(216,250,219,0.78);">
                 <svg viewBox="0 0 12 12" class="w-2.5 h-2.5 absolute top-1.5 right-1.5" fill="#05BE50">
@@ -262,8 +257,8 @@
             </div>
 
             <!-- White Constancia MVDV Body -->
-            <div style="background:#FFFFFF; color:#181A1F;" class="flex-1 rounded-t-[28px] px-5 pt-5 pb-6 flex flex-col justify-between">
-              <div>
+            <div style="background:#FFFFFF; color:#181A1F;" class="flex-1 min-h-0 rounded-t-[28px] flex flex-col overflow-hidden">
+              <div class="flex-1 min-h-0 overflow-y-auto no-scrollbar px-5 pt-5 pb-3">
                 <div class="text-[21px] font-semibold leading-tight" style="color:#05BE50;">Registramos tu viaje</div>
                 <div class="text-[13px] mt-1" style="color:#4B5563;">Te enviamos un email con la confirmación</div>
                 <div class="text-[11px] mt-1" style="color:#6E737D;">10 May 2026 · 10:41 AM</div>
@@ -349,9 +344,11 @@
               </div>
 
               <!-- Bottom CTA -->
-              <button onclick="restartFlow()" class="w-full h-[46px] rounded-full text-[13.5px] font-medium text-white" style="background:#0039A6;">
-                Volver al inicio
-              </button>
+              <div class="shrink-0 px-5 pt-3 pb-[max(20px,env(safe-area-inset-bottom))]" style="background:#FFFFFF;">
+                <button onclick="restartFlow()" class="w-full h-[46px] rounded-full text-[13.5px] font-medium text-white" style="background:#0039A6;">
+                  Volver al inicio
+                </button>
+              </div>
             </div>
           </div>
 
@@ -359,9 +356,9 @@
           <!-- VIEW A: OFFER MODAL (LOADING -> CONDICIONES / BENEFICIOS) -->
           <!-- ========================================================= -->
           <div id="view-offer" class="hidden absolute inset-0 z-20" style="background:rgba(10,14,22,0.58);">
-            <div id="modal-sheet" style="background:#FFFFFF; color:#181A1F; height:412px;"
-                 class="modal-sheet-anim absolute bottom-0 inset-x-0 rounded-t-[28px] px-5 pt-2.5 pb-6 flex flex-col overflow-hidden">
-              <div id="modal-sheet-inner">
+            <div id="modal-sheet" style="background:#FFFFFF; color:#181A1F; height:412px; max-height:calc(100% - 44px);"
+                 class="modal-sheet-anim absolute bottom-0 inset-x-0 rounded-t-[28px] flex flex-col overflow-hidden">
+              <div id="modal-sheet-header" class="shrink-0 px-5 pt-2.5">
                 <div class="w-9 h-1 rounded-full mx-auto mb-3" style="background:#E6E8EC;"></div>
 
                 <!-- Header -->
@@ -380,21 +377,13 @@
                     </svg>
                   </button>
                 </div>
+              </div>
 
+              <div id="modal-scroll-body" class="flex-1 min-h-0 overflow-y-auto no-scrollbar px-5">
                 <!-- Card Title / Skeleton -->
                 <div class="pt-3 pb-1 flex items-center justify-center h-[34px]">
                   <div id="title-skel" class="skel-shimmer h-[12px] w-[72px] rounded-full"></div>
                   <div id="card-title" class="hidden text-[16px] font-medium" style="color:#181A1F;">AMEX Black</div>
-                </div>
-
-                <!-- Propuesta 2 Green Pill Badge (under Card Title, above 3D Carousel) -->
-                <div id="p2-badge-wrap" class="hidden pb-2 flex items-center justify-center">
-                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-medium text-white" style="background:#2A922B;">
-                    <svg viewBox="0 0 16 16" class="w-3 h-3 shrink-0" fill="none" stroke="#FFFFFF" stroke-width="1.6">
-                      <path d="M8 13.5s-5-3.2-5-6.7A2.9 2.9 0 018 4.7a2.9 2.9 0 015 2.1c0 3.5-5 6.7-5 6.7z"/>
-                    </svg>
-                    <span id="p2-badge-text">Acumula millas x2</span>
-                  </span>
                 </div>
 
                 <!-- 3-Card 3D Coverflow Stage + Sparkles -->
@@ -423,7 +412,7 @@
 
                 <!-- EXPANDABLE CONTENT (16px gap between blocks) -->
                 <div id="expandable-details" class="hidden expandable-section mt-[16px] flex flex-col gap-[16px]" style="opacity:0;">
-                  <!-- PROPUESTA 1: Segmented Tabs + Content -->
+                  <!-- Segmented Tabs + Content -->
                   <div id="p1-tabs-block">
                     <div class="p-1 rounded-xl flex items-center gap-1" style="background:#F2F4F7;">
                       <button id="seg-condiciones" onclick="setOfferTab('condiciones')"
@@ -452,16 +441,6 @@
                     </div>
                   </div>
 
-                  <!-- PROPUESTA 2: Centered Link "Ver condiciones y beneficios >" -->
-                  <div id="p2-link-block" class="hidden flex items-center justify-center">
-                    <button onclick="openBenefitsModal()" class="inline-flex items-center gap-1.5 text-[13px] font-medium hover:opacity-75" style="color:#181A1F;">
-                      <span>Ver condiciones y beneficios</span>
-                      <svg viewBox="0 0 16 16" class="w-[16px] h-[16px] shrink-0" fill="none" stroke="#181A1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M6 3.5L10.5 8L6 12.5"/>
-                      </svg>
-                    </button>
-                  </div>
-
                   <!-- Email Row (py-[12px], no divider, matching Figma Auto Layout) -->
                   <div class="py-[12px] flex items-center justify-between">
                     <div>
@@ -484,62 +463,37 @@
                     </p>
                   </div>
                 </div>
+              </div>
 
               <!-- CTA Button ("..." during load -> "Quiero mi [Card]") with exact 24px top spacing -->
-              <button id="offer-cta" onclick="goToInitiating()"
-                      class="mt-[24px] w-full h-[46px] rounded-full text-[13.5px] font-medium text-white tracking-wide shrink-0 transition-all"
-                      style="background:#0039A6;" disabled>
-                ...
-              </button>
-              </div>
-            </div>
-
-            <!-- Sub-Modal Overlay (Propuesta 2): Beneficios y condiciones -->
-            <div id="benefits-modal-overlay" class="hidden absolute inset-0 z-50 flex flex-col justify-end" style="background:rgba(10,14,22,0.55);">
-              <div style="background:#FFFFFF; color:#181A1F;" class="rounded-t-[28px] px-5 pt-2.5 pb-6 sheet-slide-up max-h-[680px] overflow-y-auto no-scrollbar">
-                <div class="w-9 h-1 rounded-full mx-auto mb-3" style="background:#E6E8EC;"></div>
-                <div class="flex items-start justify-between pb-3.5" style="border-bottom:1px solid #F1F2F4;">
-                  <div class="text-[20px] font-bold leading-tight" style="color:#181A1F;">
-                    Beneficios y<br/>condiciones
-                  </div>
-                  <button onclick="closeBenefitsModal()" class="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style="background:#F2F4F7;">
-                    <svg viewBox="0 0 16 16" class="w-3.5 h-3.5" fill="none" stroke="#181A1F" stroke-width="2" stroke-linecap="round">
-                      <path d="M4 4l8 8M12 4l-8 8"/>
-                    </svg>
-                  </button>
-                </div>
-
-                <div class="pt-4">
-                  <div class="text-[13.5px] font-medium mb-3" style="color:#0A8A3E;">Beneficios</div>
-                  <div id="p2-modal-benefits-list" class="space-y-4"></div>
-
-                  <div class="text-[13.5px] font-medium mt-5 mb-2.5" style="color:#0A8A3E;">Condiciones</div>
-                  <ul id="p2-modal-conditions-list" class="space-y-1.5 text-[11.5px] font-normal leading-[1.4]" style="color:#4B5563;"></ul>
-
-                  <button onclick="closeBenefitsModal()" class="mt-[24px] w-full h-[46px] rounded-full text-[13.5px] font-medium text-white" style="background:#0039A6;">
-                    Entendido
-                  </button>
-                </div>
+              <div id="modal-sheet-footer" class="shrink-0 px-5 pt-6 pb-[max(20px,env(safe-area-inset-bottom))]" style="background:#FFFFFF;">
+                <button id="offer-cta" onclick="goToInitiating()"
+                        class="w-full h-[46px] rounded-full text-[13.5px] font-medium text-white tracking-wide shrink-0 transition-all"
+                        style="background:#0039A6;" disabled>
+                  ...
+                </button>
               </div>
             </div>
 
             <!-- Sub-Modal Overlay: Edita tu email -->
             <div id="email-modal-overlay" class="hidden absolute inset-0 z-50 flex flex-col justify-end" style="background:rgba(10,14,22,0.55);">
-              <div style="background:#FFFFFF; color:#181A1F;" class="rounded-t-[28px] px-5 pt-2.5 pb-6 sheet-slide-up">
-                <div class="w-9 h-1 rounded-full mx-auto mb-3" style="background:#E6E8EC;"></div>
-                <div class="flex items-start justify-between pb-3.5" style="border-bottom:1px solid #F1F2F4;">
-                  <div>
-                    <div class="text-[20px] font-bold leading-tight" style="color:#181A1F;">Edita tu email</div>
-                    <div class="text-[13px] mt-0.5" style="color:#656A73;">Para enviarte tu estado de cuenta</div>
+              <div style="background:#FFFFFF; color:#181A1F;" class="rounded-t-[28px] sheet-slide-up max-h-[calc(100%-44px)] flex flex-col overflow-hidden">
+                <div class="shrink-0 px-5 pt-2.5">
+                  <div class="w-9 h-1 rounded-full mx-auto mb-3" style="background:#E6E8EC;"></div>
+                  <div class="flex items-start justify-between pb-3.5" style="border-bottom:1px solid #F1F2F4;">
+                    <div>
+                      <div class="text-[20px] font-bold leading-tight" style="color:#181A1F;">Edita tu email</div>
+                      <div class="text-[13px] mt-0.5" style="color:#656A73;">Para enviarte tu estado de cuenta</div>
+                    </div>
+                    <button onclick="closeEmailModal(false)" class="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style="background:#F2F4F7;">
+                      <svg viewBox="0 0 16 16" class="w-3.5 h-3.5" fill="none" stroke="#181A1F" stroke-width="2" stroke-linecap="round">
+                        <path d="M4 4l8 8M12 4l-8 8"/>
+                      </svg>
+                    </button>
                   </div>
-                  <button onclick="closeEmailModal(false)" class="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style="background:#F2F4F7;">
-                    <svg viewBox="0 0 16 16" class="w-3.5 h-3.5" fill="none" stroke="#181A1F" stroke-width="2" stroke-linecap="round">
-                      <path d="M4 4l8 8M12 4l-8 8"/>
-                    </svg>
-                  </button>
                 </div>
 
-                <div class="pt-4 space-y-4">
+                <div class="flex-1 min-h-0 overflow-y-auto no-scrollbar px-5 pt-4 pb-2 space-y-4">
                   <div>
                     <label class="block text-xs font-medium mb-1.5" style="color:#181A1F;">Email asociado</label>
                     <input id="email-input" type="email" value="andrea2guti@gmail.com"
@@ -553,7 +507,9 @@
                       Deseo recibir promociones y acepto el uso de mis datos con <span class="underline">fines comerciales</span>
                     </span>
                   </label>
+                </div>
 
+                <div class="shrink-0 px-5 pt-4 pb-[max(20px,env(safe-area-inset-bottom))]" style="background:#FFFFFF;">
                   <button onclick="closeEmailModal(true)" class="w-full h-[46px] rounded-full text-[13.5px] font-medium text-white" style="background:#0039A6;">
                     Entendido
                   </button>
@@ -566,21 +522,23 @@
           <!-- VIEW B: INICIANDO TU SOLICITUD                            -->
           <!-- ========================================================= -->
           <div id="view-initiating" class="hidden absolute inset-0 z-20" style="background:#07090D;">
-            <div style="background:#FFFFFF; color:#181A1F;" class="absolute bottom-0 inset-x-0 rounded-t-[28px] px-5 pt-2.5 pb-6 sheet-slide-up">
-              <div class="w-9 h-1 rounded-full mx-auto mb-3" style="background:#E6E8EC;"></div>
-              <div class="flex items-start justify-between pb-3.5" style="border-bottom:1px solid #F1F2F4;">
-                <div>
-                  <div class="text-[20px] font-bold leading-tight" style="color:#181A1F;">Iniciando tu solicitud</div>
-                  <div class="text-[12.5px] mt-1" style="color:#656A73;">Por seguridad, validaremos tu identidad</div>
+            <div style="background:#FFFFFF; color:#181A1F;" class="absolute bottom-0 inset-x-0 rounded-t-[28px] sheet-slide-up max-h-[calc(100%-44px)] flex flex-col overflow-hidden">
+              <div class="shrink-0 px-5 pt-2.5">
+                <div class="w-9 h-1 rounded-full mx-auto mb-3" style="background:#E6E8EC;"></div>
+                <div class="flex items-start justify-between pb-3.5" style="border-bottom:1px solid #F1F2F4;">
+                  <div>
+                    <div class="text-[20px] font-bold leading-tight" style="color:#181A1F;">Iniciando tu solicitud</div>
+                    <div class="text-[12.5px] mt-1" style="color:#656A73;">Por seguridad, validaremos tu identidad</div>
+                  </div>
+                  <button onclick="cancelInitiating()" class="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style="background:#F2F4F7;">
+                    <svg viewBox="0 0 16 16" class="w-3.5 h-3.5" fill="none" stroke="#181A1F" stroke-width="2" stroke-linecap="round">
+                      <path d="M4 4l8 8M12 4l-8 8"/>
+                    </svg>
+                  </button>
                 </div>
-                <button onclick="cancelInitiating()" class="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style="background:#F2F4F7;">
-                  <svg viewBox="0 0 16 16" class="w-3.5 h-3.5" fill="none" stroke="#181A1F" stroke-width="2" stroke-linecap="round">
-                    <path d="M4 4l8 8M12 4l-8 8"/>
-                  </svg>
-                </button>
               </div>
 
-              <div class="pt-5 pb-4 flex flex-col items-center text-center">
+              <div class="flex-1 min-h-0 overflow-y-auto no-scrollbar px-5 pt-5 pb-4 flex flex-col items-center text-center">
                 <div id="init-card-thumb" class="mb-2.5"></div>
                 <div id="init-card-name" class="text-[14px] font-semibold" style="color:#181A1F;">AMEX Black</div>
                 <div id="init-card-meta" class="text-xs mt-0.5" style="color:#656A73;">S/ 30,000 · 84.64%</div>
@@ -594,10 +552,12 @@
               </div>
 
               <!-- Cancelar button with animated split progress fill -->
-              <button onclick="cancelInitiating()" class="relative w-full h-[46px] rounded-full overflow-hidden text-[13.5px] font-medium text-white" style="background:#1F55B0;">
-                <span id="cancel-progress-bar" class="absolute inset-y-0 left-0" style="background:#0039A6; width:0%;"></span>
-                <span class="relative z-10">Cancelar</span>
-              </button>
+              <div class="shrink-0 px-5 pt-2 pb-[max(20px,env(safe-area-inset-bottom))]" style="background:#FFFFFF;">
+                <button onclick="cancelInitiating()" class="relative w-full h-[46px] rounded-full overflow-hidden text-[13.5px] font-medium text-white" style="background:#1F55B0;">
+                  <span id="cancel-progress-bar" class="absolute inset-y-0 left-0" style="background:#0039A6; width:0%;"></span>
+                  <span class="relative z-10">Cancelar</span>
+                </button>
+              </div>
             </div>
           </div>
 
@@ -605,28 +565,34 @@
           <!-- VIEW C: VERIFICANDO OPERACIÓN (OTP - 3 STATES)            -->
           <!-- ========================================================= -->
           <div id="view-otp" class="hidden absolute inset-0 z-20" style="background:#07090D;">
-            <div style="background:#FFFFFF; color:#181A1F;" class="absolute bottom-0 inset-x-0 rounded-t-[28px] px-5 pt-2.5 pb-6 sheet-slide-up">
-              <div class="w-9 h-1 rounded-full mx-auto mb-3" style="background:#E6E8EC;"></div>
-              <div class="flex items-start justify-between pb-3">
-                <div class="text-[20px] font-bold leading-tight" style="color:#181A1F;">
-                  Verificando<br/>operación
+            <div style="background:#FFFFFF; color:#181A1F;" class="absolute bottom-0 inset-x-0 rounded-t-[28px] sheet-slide-up max-h-[calc(100%-44px)] flex flex-col overflow-hidden">
+              <div class="shrink-0 px-5 pt-2.5">
+                <div class="w-9 h-1 rounded-full mx-auto mb-3" style="background:#E6E8EC;"></div>
+                <div class="flex items-start justify-between pb-3">
+                  <div class="text-[20px] font-bold leading-tight" style="color:#181A1F;">
+                    Verificando<br/>operación
+                  </div>
+                  <button onclick="cancelInitiating()" class="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style="background:#F2F4F7;">
+                    <svg viewBox="0 0 16 16" class="w-3.5 h-3.5" fill="none" stroke="#181A1F" stroke-width="2" stroke-linecap="round">
+                      <path d="M4 4l8 8M12 4l-8 8"/>
+                    </svg>
+                  </button>
                 </div>
-                <button onclick="cancelInitiating()" class="w-8 h-8 rounded-full flex items-center justify-center shrink-0" style="background:#F2F4F7;">
-                  <svg viewBox="0 0 16 16" class="w-3.5 h-3.5" fill="none" stroke="#181A1F" stroke-width="2" stroke-linecap="round">
-                    <path d="M4 4l8 8M12 4l-8 8"/>
-                  </svg>
-                </button>
               </div>
 
-              <!-- 8 OTP Digit Boxes -->
-              <div id="otp-boxes" class="grid grid-cols-8 gap-1.5 pt-2 pb-3"></div>
+              <div class="flex-1 min-h-0 overflow-y-auto no-scrollbar px-5 pt-2 pb-1">
+                <!-- 8 OTP Digit Boxes -->
+                <div id="otp-boxes" class="grid grid-cols-8 gap-1.5 pt-1 pb-3"></div>
 
-              <!-- Status line below OTP boxes (hidden | "Verificando clave..." | "✓ Clave verificada") -->
-              <div id="otp-status-row" class="h-6 flex items-center justify-center text-xs font-medium mb-3"></div>
+                <!-- Status line below OTP boxes (hidden | "Verificando clave..." | "✓ Clave verificada") -->
+                <div id="otp-status-row" class="h-6 flex items-center justify-center text-xs font-medium mb-2"></div>
+              </div>
 
-              <button id="otp-cta" onclick="handleOtpCta()" class="w-full h-[46px] rounded-full text-[13.5px] font-medium text-white transition-colors" style="background:#0039A6;">
-                Confirmar
-              </button>
+              <div class="shrink-0 px-5 pt-2 pb-[max(20px,env(safe-area-inset-bottom))]" style="background:#FFFFFF;">
+                <button id="otp-cta" onclick="handleOtpCta()" class="w-full h-[46px] rounded-full text-[13.5px] font-medium text-white transition-colors" style="background:#0039A6;">
+                  Confirmar
+                </button>
+              </div>
             </div>
           </div>
 
@@ -635,7 +601,7 @@
           <!-- ========================================================= -->
           <div id="view-receipt" class="hidden absolute inset-0 z-20 flex flex-col" style="background:#05BE50;">
             <!-- Green Hero Header with Card -->
-            <div class="pt-12 pb-6 flex items-center justify-center relative">
+            <div class="pt-12 pb-6 flex items-center justify-center relative shrink-0">
               <div class="relative flex items-center justify-center">
                 <div class="w-28 h-24 rounded-2xl rotate-[-6deg]" style="background:rgba(255,255,255,0.45);"></div>
                 <div id="receipt-card-thumb" class="absolute"></div>
@@ -643,8 +609,8 @@
             </div>
 
             <!-- White Constancia Sheet -->
-            <div style="background:#FFFFFF; color:#181A1F;" class="flex-1 rounded-t-[28px] px-5 pt-5 pb-6 flex flex-col justify-between">
-              <div>
+            <div style="background:#FFFFFF; color:#181A1F;" class="flex-1 min-h-0 rounded-t-[28px] flex flex-col overflow-hidden">
+              <div class="flex-1 min-h-0 overflow-y-auto no-scrollbar px-5 pt-5 pb-3">
                 <div class="text-[14px] font-medium" style="color:#089E44;">Ya puedes usar tu tarjeta</div>
                 <div id="receipt-card-name" class="text-[26px] font-semibold leading-tight mt-0.5" style="color:#05BE50;">AMEX Black</div>
                 <div class="text-[11px] mt-1" style="color:#6E737D;">10 May 2026 · 10:41 AM</div>
@@ -683,7 +649,7 @@
                 </div>
               </div>
 
-              <div class="space-y-2.5 pt-2">
+              <div class="shrink-0 px-5 pt-2 pb-[max(20px,env(safe-area-inset-bottom))] space-y-2.5" style="background:#FFFFFF;">
                 <button class="w-full h-[46px] rounded-full text-[13.5px] font-medium text-white" style="background:#0039A6;">
                   Ver tarjeta de crédito
                 </button>
@@ -721,7 +687,7 @@
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-2 text-xs text-[var(--muted-foreground)] leading-relaxed">
           <div id="proposal-summary-title" class="font-semibold text-sm text-[var(--foreground)]">Propuesta 1 · Tabs en el Modal</div>
           <p id="proposal-summary-body">
-            En el paso de elección de tarjeta, muestra el conmutador segmentado <strong>Condiciones / Beneficios</strong> integrado en el mismo modal. Cambia arriba a <strong>Propuesta 2</strong> para ver la alternativa con <em>badge</em> destacado y modal dedicado de <em>Beneficios y condiciones</em>.
+            En el paso de elección de tarjeta, muestra el conmutador segmentado <strong>Condiciones / Beneficios</strong> integrado en el mismo modal, con tooltips informativos e iconos de condiciones.
           </p>
         </div>
       </div>
@@ -792,11 +758,10 @@
       }
     ];
 
-    let proposalMode = 'p1'; // 'p1' | 'p2'
     let activeIndex = 0;
     let currentTab = 'condiciones'; // 'condiciones' | 'beneficios'
     let userEmail = 'andrea2guti@gmail.com';
-    let currentStep = 'loading'; // 'entrypoint' | 'loading' | 'offer' | 'benefits_modal' | 'email' | 'initiating' | 'otp_input' | 'otp_checking' | 'otp_verified' | 'receipt'
+    let currentStep = 'loading'; // 'entrypoint' | 'loading' | 'offer' | 'email' | 'initiating' | 'otp_input' | 'otp_checking' | 'otp_verified' | 'receipt'
 
     let spinRaf = null;
     let expandTimer = null;
@@ -1083,7 +1048,6 @@
     function syncCardDetails() {
       const c = cards[activeIndex];
       document.getElementById('card-title').textContent = c.name;
-      document.getElementById('p2-badge-text').textContent = c.badgeText;
       document.getElementById('line-amount').textContent = c.line.toLocaleString('en-US');
       document.getElementById('offer-cta').textContent = `Quiero mi ${c.name}`;
       document.getElementById('display-email').textContent = userEmail;
@@ -1126,24 +1090,6 @@
         </li>
       `;
 
-      const condHTML = `
-        <li>• TEA ${c.tea}</li>
-        <li>• ${c.membership}</li>
-        <li>• ${c.desgravamen}</li>
-        <li>• El día de pago serán los días 5 de cada mes</li>
-      `;
-      document.getElementById('p2-modal-conditions-list').innerHTML = condHTML;
-
-      document.getElementById('p2-modal-benefits-list').innerHTML = c.modalBenefits.map(mb => `
-        <div class="flex items-start gap-3">
-          ${modalBenefitIconSVG(mb.icon)}
-          <div>
-            <div class="text-[13px] font-semibold leading-tight" style="color:#181A1F;">${mb.title}</div>
-            <div class="text-[11.5px] leading-[1.35] mt-0.5" style="color:#4B5563;">${mb.desc}</div>
-          </div>
-        </div>
-      `).join('');
-
       const strip = document.getElementById('benefits-strip');
       strip.innerHTML = c.benefits.map(b => `
         <div style="border:1px solid #EAECEF; background:#FFFFFF;" class="shrink-0 w-[136px] h-[56px] rounded-xl px-3 flex items-center gap-2.5">
@@ -1169,76 +1115,23 @@
       if (currentStep === 'offer') fitOfferSheetHeight();
     }
 
-    function modalBenefitIconSVG(type) {
-      if (type === 'gift') {
-        return `<svg viewBox="0 0 28 28" class="w-8 h-8 shrink-0"><rect x="3" y="10" width="22" height="4.5" rx="1.2" fill="#05BE50"/><rect x="5" y="15" width="18" height="10" rx="1.4" fill="#05BE50"/><rect x="12.7" y="10" width="2.6" height="15" fill="#FFFFFF"/><path d="M14 10C11.2 10 9 8.4 9 6.6S10.7 4 12.2 4.8C13.2 5.4 14 7.5 14 10zm0 0c2.8 0 5-1.6 5-3.4S17.3 4 15.8 4.8C14.8 5.4 14 7.5 14 10z" fill="none" stroke="#05BE50" stroke-width="2"/></svg>`;
-      }
-      if (type === 'star') {
-        return `<svg viewBox="0 0 28 28" class="w-8 h-8 shrink-0"><path d="M14 2.5l3.3 6.8 7.5 1.1-5.4 5.3 1.3 7.5L14 19.6l-6.7 3.6 1.3-7.5-5.4-5.3 7.5-1.1L14 2.5z" fill="#05BE50"/><path d="M11.5 14.2c.8.9 1.6 1.3 2.5 1.3s1.7-.4 2.5-1.3" fill="none" stroke="#181A1F" stroke-width="1.6" stroke-linecap="round"/></svg>`;
-      }
-      if (type === 'dining') {
-        return `<svg viewBox="0 0 28 28" class="w-8 h-8 shrink-0"><path d="M14 2.5l9 3.5v7.5c0 6-3.8 10.2-9 12-5.2-1.8-9-6-9-12V6l9-3.5z" fill="#05BE50"/><path d="M11 9v5m-1.5-5v3a1.5 1.5 0 003 0V9m4.5 0v10m0-10c1.4 0 2 1.2 2 3s-.6 2.5-2 2.5" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/></svg>`;
-      }
-      return `<div class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs shrink-0" style="background:#E6F9EE; color:#08873D;">S/0</div>`;
-    }
-
-    function applyProposalLayout() {
-      const p1Tabs = document.getElementById('p1-tabs-block');
-      const p2Link = document.getElementById('p2-link-block');
-      const p2Badge = document.getElementById('p2-badge-wrap');
-      const btnP1 = document.getElementById('btn-p1');
-      const btnP2 = document.getElementById('btn-p2');
-      const sumTitle = document.getElementById('proposal-summary-title');
-      const sumBody = document.getElementById('proposal-summary-body');
-
-      if (proposalMode === 'p1') {
-        p1Tabs.classList.remove('hidden');
-        p2Link.classList.add('hidden');
-        p2Badge.classList.add('hidden');
-        btnP1.className = 'px-3 py-1.5 rounded-lg font-semibold transition-colors bg-[var(--primary)] text-[var(--primary-foreground)]';
-        btnP2.className = 'px-3 py-1.5 rounded-lg font-semibold transition-colors text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
-        sumTitle.textContent = 'Propuesta 1 · Tabs en el Modal';
-        sumBody.innerHTML = 'Muestra el conmutador segmentado <strong>Condiciones / Beneficios</strong> integrado dentro del mismo modal. Cambia arriba a <strong>Propuesta 2</strong> para comparar la variante con badge y modal dedicado.';
-      } else {
-        p1Tabs.classList.add('hidden');
-        p2Link.classList.remove('hidden');
-        if (currentStep !== 'loading') p2Badge.classList.remove('hidden');
-        btnP2.className = 'px-3 py-1.5 rounded-lg font-semibold transition-colors bg-[var(--primary)] text-[var(--primary-foreground)]';
-        btnP1.className = 'px-3 py-1.5 rounded-lg font-semibold transition-colors text-[var(--muted-foreground)] hover:text-[var(--foreground)]';
-        sumTitle.textContent = 'Propuesta 2 · Badge + Modal de Detalle';
-        sumBody.innerHTML = 'Destaca el beneficio principal en un <strong>badge verde</strong> sobre las tarjetas y reemplaza los tabs por el acceso directo <strong>Ver condiciones y beneficios ›</strong> hacia un modal completo de detalle.';
-      }
-      if (currentStep === 'offer') fitOfferSheetHeight();
-      renderSideControls();
-    }
-
-    function setProposal(mode) {
-      proposalMode = mode;
-      document.getElementById('benefits-modal-overlay').classList.add('hidden');
-      applyProposalLayout();
-    }
-
-    function openBenefitsModal() {
-      currentStep = 'benefits_modal';
-      document.getElementById('benefits-modal-overlay').classList.remove('hidden');
-      document.getElementById('status-pill').textContent = '📋 Beneficios y condiciones';
-      renderSideControls();
-    }
-
-    function closeBenefitsModal() {
-      document.getElementById('benefits-modal-overlay').classList.add('hidden');
-      currentStep = 'offer';
-      document.getElementById('status-pill').textContent = '✓ Eligiendo tarjeta';
-      renderSideControls();
-    }
-
     function fitOfferSheetHeight() {
-      const inner = document.getElementById('modal-sheet-inner');
       const sheet = document.getElementById('modal-sheet');
-      if (!inner || !sheet) return;
-      // pt-2.5 (10px) + pb-6 (24px) = 34px
-      sheet.style.height = (inner.offsetHeight + 34) + 'px';
+      const header = document.getElementById('modal-sheet-header');
+      const scrollBody = document.getElementById('modal-scroll-body');
+      const footer = document.getElementById('modal-sheet-footer');
+      const viewport = document.getElementById('phone-viewport');
+      if (!sheet || !header || !scrollBody || !footer || !viewport) return;
+      const maxH = Math.max(320, viewport.clientHeight - 44);
+      const naturalH = header.offsetHeight + scrollBody.scrollHeight + footer.offsetHeight;
+      sheet.style.height = Math.min(naturalH, maxH) + 'px';
     }
+
+    window.addEventListener('resize', () => {
+      if (currentStep === 'offer' || currentStep === 'loading') {
+        requestAnimationFrame(fitOfferSheetHeight);
+      }
+    });
 
     function setOfferTab(tab) {
       currentTab = tab;
@@ -1332,7 +1225,6 @@
       currentStep = 'entrypoint';
       showOnlyView('view-entrypoint');
       document.getElementById('email-modal-overlay').classList.add('hidden');
-      document.getElementById('benefits-modal-overlay').classList.add('hidden');
       document.getElementById('status-pill').textContent = '📍 Entry Point (Constancia MVDV)';
       renderSideControls();
     }
@@ -1342,8 +1234,6 @@
       currentStep = 'loading';
       showOnlyView('view-offer');
       document.getElementById('email-modal-overlay').classList.add('hidden');
-      document.getElementById('benefits-modal-overlay').classList.add('hidden');
-      document.getElementById('p2-badge-wrap').classList.add('hidden');
 
       const sheet = document.getElementById('modal-sheet');
       sheet.style.height = '412px';
@@ -1389,7 +1279,6 @@
       currentStep = 'offer';
       showOnlyView('view-offer');
       document.getElementById('email-modal-overlay').classList.add('hidden');
-      document.getElementById('benefits-modal-overlay').classList.add('hidden');
       applyOrbitAngle(targetThetaForIndex(activeIndex), false);
       syncCardDetails();
 
@@ -1397,7 +1286,6 @@
       document.getElementById('card-title').className = 'text-[16px] font-medium';
       document.getElementById('loading-copy-box').className = 'hidden';
       document.getElementById('loaded-line-box').className = 'text-center';
-      if (proposalMode === 'p2') document.getElementById('p2-badge-wrap').classList.remove('hidden');
 
       if (withSparkles) triggerWinnerSparkles();
 
@@ -1407,8 +1295,8 @@
         const cta = document.getElementById('offer-cta');
         cta.disabled = false;
         cta.textContent = `Quiero mi ${cards[activeIndex].name}`;
-        applyProposalLayout();
         fitOfferSheetHeight();
+        renderSideControls();
         requestAnimationFrame(() => { exp.style.opacity = '1'; });
         document.getElementById('status-pill').textContent = '✓ Eligiendo tarjeta';
       };
@@ -1519,10 +1407,8 @@
     function jumpToStep(stepId) {
       if (stepId === 'entrypoint') goToEntryPoint();
       else if (stepId === 'loading') startLoadingSequence();
-      else if (stepId === 'offer_p2') { proposalMode = 'p2'; revealOfferExpanded(false, true); }
-      else if (stepId === 'benefits_modal') { proposalMode = 'p2'; revealOfferExpanded(false, true); openBenefitsModal(); }
-      else if (stepId === 'condiciones') { proposalMode = 'p1'; revealOfferExpanded(false, true); setOfferTab('condiciones'); }
-      else if (stepId === 'beneficios') { proposalMode = 'p1'; revealOfferExpanded(false, true); setOfferTab('beneficios'); }
+      else if (stepId === 'condiciones') { revealOfferExpanded(false, true); setOfferTab('condiciones'); }
+      else if (stepId === 'beneficios') { revealOfferExpanded(false, true); setOfferTab('beneficios'); }
       else if (stepId === 'email') { revealOfferExpanded(false, true); openEmailModal(); }
       else if (stepId === 'initiating') goToInitiating(false);
       else if (stepId === 'otp_input') goToOtp('otp_input');
@@ -1532,20 +1418,11 @@
     }
 
     function renderSideControls() {
-      const offerSteps = proposalMode === 'p1'
-        ? [
-            ['condiciones', '2. Tab Condiciones'],
-            ['beneficios', '3. Tab Beneficios']
-          ]
-        : [
-            ['offer_p2', '2. Elección TC + Badge'],
-            ['benefits_modal', '3. Modal Beneficios y cond.']
-          ];
-
       const steps = [
         ['entrypoint', '0. Entry point (Constancia MVDV)'],
         ['loading', '1. Cargando (Girando 0.5x)'],
-        ...offerSteps,
+        ['condiciones', '2. Tab Condiciones'],
+        ['beneficios', '3. Tab Beneficios'],
         ['email', '4. Edita tu email'],
         ['initiating', '5. Iniciando solicitud'],
         ['otp_input', '6. OTP · Ingreso'],
@@ -1556,9 +1433,8 @@
 
       document.getElementById('step-navigator').innerHTML = steps.map(([id, label]) => {
         const active =
-          (id === 'offer_p2' && currentStep === 'offer' && proposalMode === 'p2') ||
-          (id === 'condiciones' && currentStep === 'offer' && proposalMode === 'p1' && currentTab === 'condiciones') ||
-          (id === 'beneficios' && currentStep === 'offer' && proposalMode === 'p1' && currentTab === 'beneficios') ||
+          (id === 'condiciones' && currentStep === 'offer' && currentTab === 'condiciones') ||
+          (id === 'beneficios' && currentStep === 'offer' && currentTab === 'beneficios') ||
           (id === currentStep);
         return `
           <button onclick="jumpToStep('${id}')"
